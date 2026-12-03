@@ -14,7 +14,7 @@
 const SORT_FIELDS = ['marks', 'age', 'name'];
 const EDITABLE_FIELDS = ['name', 'age', 'email', 'course', 'marks'];
 const STORAGE_KEY = 'registrar:settings:v1';
-const DEFAULTS = Object.freeze({ baseUrl: 'http://127.0.0.1:8000/', demo: false, limit: 10 });
+const DEFAULTS = Object.freeze({ baseUrl: 'https://fast-api-and-postgres-k3hg.onrender.com', demo: false, limit: 10 });
 const REQUEST_TIMEOUT = 10000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -1130,7 +1130,7 @@ function saveSettings(e) {
     if (!/^https?:$/.test(parsed.protocol)) throw new Error('bad protocol');
   } catch {
     el.sResult.className = 'test-result bad';
-    el.sResult.innerHTML = `${icon('alert', 14)} Enter a full URL such as http://127.0.0.1:8000`;
+    el.sResult.innerHTML = `${icon('alert', 14)} Enter a full URL such as https://fast-api-and-postgres-k3hg.onrender.com`;
     el.sUrl.focus();
     return;
   }
