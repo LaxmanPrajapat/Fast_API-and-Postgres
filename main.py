@@ -4,6 +4,7 @@ from sqlalchemy import create_engine,text,Column,String,Integer,func
 from sqlalchemy.orm import sessionmaker,DeclarativeBase
 from pydantic import Field,BaseModel,EmailStr,field_validator,computed_field,ConfigDict
 from fastapi import HTTPException,Query
+from fastapi.middleware.cors import CORSMiddleware
 # Part 1: Load DATABASE_URL from the .env file
 load_dotenv()
 DATABASE_URL=os.getenv("DATABASE_URL")
@@ -117,7 +118,13 @@ app=FastAPI()
 @app.get("/",tags=["GET ROUTES"])
 def home():
     return ("This is home page")
-    
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_headers=["*"],
+    allow_methods=["*"]
+)    
 # Part 9: GET one student
 
 @app.get("/student/{student_id}",response_model=StudentResponse ,tags=["GET ROUTES"])
